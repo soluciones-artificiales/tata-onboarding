@@ -23,7 +23,7 @@ const fallbackVariant = experiment === "header-v1" && bucket % 2 ? "b" : "a";
 let variant = experiment === "header-v1" ? preview || fallbackVariant : "a";
 const provider = experiment === "checkout-v1" &&
   (preview ? preview === "b" : bucket % 4 >= 2) ? "whop" : "stripe";
-const displayedPrice = provider === "whop" ? "US$14" : "US$15";
+const displayedPrice = "US$15";
 document.querySelectorAll("[data-checkout-price]").forEach((price) => {
   price.textContent = displayedPrice;
 });
