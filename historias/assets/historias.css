@@ -100,3 +100,25 @@ details summary { cursor: pointer; font-weight: 750; padding-block: 15px; line-h
   .faq { padding-block: 53px 46px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.copy-example { max-width: 760px; }
+.copy-example ol, .kit-grid ul { padding-left: 1.3em; line-height: 1.58; }
+.copy-example li { padding-left: .25em; margin-bottom: 10px; }
+.copy-highlight { border-left: 3px solid #8b4d48; margin: 20px 0; padding: 6px 0 6px 16px; }
+.value-summary { font-weight: 700; margin: 0 0 19px; line-height: 1.5; }
+body[data-oferta="agencias"] { --accent: #ffc07f; }
+body:has([data-estado-pago]:not([hidden])) .offer-box { align-items: start; }
+
+.reserve-form { display: grid; gap: .75rem; }
+.reserve-form > input {
+  min-height: 48px;
+  padding: .75rem;
+  border: 1px solid #9b7c90;
+  border-radius: 6px;
+  background: #251b25;
+  color: var(--ink);
+  font: inherit;
+}
+.pay-preference { display: flex; align-items: flex-start; gap: .55rem; line-height: 1.45; }
+.pay-preference input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: 0 0 auto; }
+.reserve-form .terms { margin: 0; }
