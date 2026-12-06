@@ -21,8 +21,6 @@ const bucket = visitor ? parseInt(visitor.slice(0, 2), 16) : Math.random() < 0.5
 const experiment = config.checkoutMode === "checkout-ab" ? "checkout-v1" : "header-v1";
 const fallbackVariant = experiment === "header-v1" && bucket % 2 ? "b" : "a";
 let variant = experiment === "header-v1" ? preview || fallbackVariant : "a";
-const provider = experiment === "checkout-v1" &&
-  (preview ? preview === "b" : bucket % 4 >= 2) ? "whop" : "stripe";
 const displayedPrice = "US$15";
 document.querySelectorAll("[data-checkout-price]").forEach((price) => {
   price.textContent = displayedPrice;
@@ -105,17 +103,15 @@ async function openCheckout(event) {
     return;
   }
   await ready;
-  const url = provider === "whop" ? config.whopUrl : config.stripeUrl;
+  const url = config.checkoutUrl;
   if (config.checkoutMode === "pending" || !url) {
     record("intent");
     status.textContent = "Estamos preparando el pago del kit. Arriba ya puedes probar el primer ejercicio.";
     status.hidden = false;
     return;
   }
-  record("checkout", provider);
-  const target = new URL(url);
-  if (provider === "stripe" && visitor) target.searchParams.set("client_reference_id", visitor);
-  location.assign(target.href);
+  record("checkout", "vexpay");
+  location.assign(url);
 }
 
 buttons.forEach((button) => button.addEventListener("click", openCheckout));
