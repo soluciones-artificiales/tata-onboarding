@@ -41,10 +41,17 @@ label{display:block;margin:16px 0 6px;font-size:17px;font-weight:650}
 input,textarea{background:#fff;resize:vertical;font-size:17px}textarea{min-height:125px}
 #card{background:#f8e9cb;padding:34px 22px;overflow-wrap:anywhere;text-align:center;border-radius:14px}
 #card h3{color:var(--wine);font-style:italic;margin-top:20px}blockquote{font-size:25px;line-height:1.35;letter-spacing:-.02em;white-space:pre-wrap}
-#next{max-width:600px;margin:26px auto 0;border-top:1px solid var(--line);padding-top:18px}
-#next .btn{margin:12px 0}#message{min-height:150px;background:var(--paper);font-size:16px}
-.secondary{background:transparent;color:var(--wine);border:1px solid var(--wine);margin-top:14px}
-#copied{margin:8px 0}footer{padding:30px 0 50px;text-align:center}
+#form button{margin-top:16px}#form button:disabled{opacity:.75;cursor:progress}
+#form .note{margin:8px 0 14px}
+#form .option{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:500;font-size:16px}
+.option input{width:21px;height:21px;accent-color:var(--wine);flex-shrink:0}
+#feedback{margin-top:12px;font-size:16px;color:var(--wine);font-weight:650}
+#feedback:empty{margin:0}#feedback a{display:inline-block;padding:8px 0}
+#saved{background:#fbefd7;padding:18px;border-radius:14px;overflow-wrap:anywhere}
+#saved p{margin:6px 0 10px}#saved button{background:transparent;color:var(--wine);border:1px solid var(--line)}
+#saved a{display:inline-block;font-weight:700;padding:8px 0}
+.trap{position:absolute;left:-10000px;max-width:1px}
+footer{text-align:center;padding:30px 0 50px}
 @media(max-width:720px){
 header,main,footer{width:calc(100% - 28px)}header{padding:13px 2px}.brand{font-size:22px;gap:7px}.brand img{width:39px;height:39px}header a{font-size:14px}
 .hero>img{width:100%;height:280px;object-position:center 27%;top:0}
@@ -57,7 +64,7 @@ figure{width:min(85%,300px);margin:auto}.row{margin-top:0}.grid{gap:8px}#card{pa
 }
 </style></head>
 <body>
-<header><div class="brand"><img src="tata.jpg" width="48" height="48" alt="">Soy Tata</div><a href="#regalo">Ver regalo · US$5 ↓</a></header>
+<header><div class="brand"><img src="tata.jpg" width="48" height="48" alt="">Soy Tata</div><a href="#pedido">Dedicar · US$5 ↓</a></header>
 <main>
 <section class="hero" aria-labelledby="titulo">
 <img src="doctor.jpg" alt="Recreación de José Gregorio en la puerta de una casa">
@@ -83,29 +90,36 @@ figure{width:min(85%,300px);margin:auto}.row{margin-top:0}.grid{gap:8px}#card{pa
 <p class="note">Tata abre y cierra con su voz. Tu mensaje, el nombre y tu firma aparecen por escrito sobre escenas de la serie, como en el ejemplo.</p>
 <div class="row"><span class="price">US$5</span> Un solo pago</div>
 <p class="note">Puedes pagar en bolívares por <strong>Pago Móvil</strong> o Débito Inmediato con VEX Pay.</p>
-<a class="btn" href="#pedido">Preparar mi dedicatoria</a></div></article>
+<a class="btn" href="#pedido">Crear mi video · US$5</a></div></article>
 </section>
 <section id="pedido" aria-labelledby="formTitle">
 <div class="tag">Tu dedicatoria</div>
 <h2 id="formTitle">¿Qué hizo por ti?</h2>
-<p>Con una frase basta. Puedes usar apodos y dejar fuera los detalles privados.</p>
-<div class="grid"><form id="form" autocomplete="off">
+<p>Escribe un recuerdo breve y elige cómo firmarlo. Puedes usar apodos. <a href="#regalo">Ver ejemplo de 45 s</a></p>
+<div id="saved" hidden tabindex="-1"><strong id="number"></strong>
+<p>Si ya pagaste, guarda tu comprobante y evita pagar dos veces. Verificaremos tu pago en VEX para preparar el video y enviártelo por WhatsApp.</p>
+<a id="resume" href="https://pay.vexpay.app/pay/i-a-fbc590" rel="noreferrer">Si te faltó pagar, volver a VEX ↗</a>
+<button id="new" type="button">Crear otra dedicatoria</button></div>
+<div class="grid" id="editor"><form id="form" autocomplete="off">
+<fieldset id="inputs" style="border:0;min-width:0;padding:0;margin:0">
 <label for="who">¿Para quién es?</label><input id="who" required maxlength="32" placeholder="Tía Carmen">
 <label for="what">Ese momento que todavía recuerdas</label><textarea id="what" required rows="4" maxlength="220" placeholder="Nunca se me olvida cuando llegaste a las cinco de la mañana y pusiste la cafetera."></textarea>
 <label for="from">¿Quién firma?</label><input id="from" required maxlength="32" placeholder="Tu sobrina Ana">
-<p class="note">Esta vista previa se queda en tu pantalla. Tú decides si la envías.</p>
-<button type="submit">Preparar mensaje para Instagram</button>
-<p class="note">Pedir cupo es gratis. Una vez que confirmemos contigo el texto y la fecha de entrega, te enviamos el enlace de pago por ese mismo chat.</p>
-<p class="note">¿Prefieres contarlo de viva voz? <a target="_blank" rel="noopener noreferrer" href="https://ig.me/m/soy.tata.ai">Envíanos un audio por Instagram</a> y menciona «Dedicatoria».</p>
+<label for="phone">Teléfono con el que vas a pagar</label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="0412 123 4567" aria-describedby="deliveryNote">
+<p id="deliveryNote" class="note">Usa el mismo número que pondrás en VEX. Te enviaremos el video por WhatsApp a este número.</p>
+<label class="option"><input type="checkbox" id="other">Recibir el video en otro WhatsApp</label>
+<div id="destination" hidden><label for="delivery">WhatsApp de entrega con código de país</label>
+<input id="delivery" type="tel" inputmode="tel" maxlength="24" placeholder="+58 412 123 4567" disabled></div>
+<div class="trap" aria-hidden="true"><input id="website" autocomplete="off" tabindex="-1" aria-label="Dejar vacío"></div>
+</fieldset>
+<button type="submit" id="pay" disabled>Pagar US$5 con VEX →</button>
+<div id="feedback" role="status" aria-live="polite"></div>
+<noscript>Activa JavaScript para guardar tu dedicatoria y pasar al pago.</noscript>
+<p class="note"><strong>Pago único en bolívares.</strong> Elige Pago Móvil o Débito Inmediato. En VEX verás «I.A» de Soy.Tata.A.i.</p>
+<p class="note">Al continuar, Soy Tata guarda tu dedicatoria y teléfono para verificar el pago y entregarte el video. Introduce tus datos bancarios únicamente en VEX.</p>
 </form>
 <div id="card"><div class="tag">Vista previa del texto</div><h3 id="recipient"></h3><blockquote id="memory"></blockquote><b id="signed"></b></div></div>
-<div id="next" hidden><h3 tabindex="-1" id="last">Ya puedes pedir tu cupo</h3>
-<p>Copia el mensaje, abre Instagram y pégalo en el chat de <b>@soy.tata.ai</b>. Falta que lo envíes.</p>
-<textarea readonly id="message" aria-label="Mensaje para enviar"></textarea>
-<button class="secondary" id="copy">1. Copiar mensaje</button><div id="copied" role="status"></div>
-<a class="btn" href="https://ig.me/m/soy.tata.ai" target="_blank" rel="noopener noreferrer">2. Abrir chat de Instagram ↗</a>
-<p class="note">Si el chat no abre, entra al <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/soy.tata.ai/">perfil de Soy Tata</a> y toca «Mensaje».</p>
-<p class="note"><strong>Al pagar</strong> verás «I.A» en VEX Pay y el equivalente de US$5 en bolívares. Si ya pagaste, avísanos en el mismo chat. Nunca compartas claves ni códigos bancarios por mensaje.</p></div>
 </section>
 </main><footer>Soy Tata · Historias de Venezuela</footer>
 <script>
@@ -132,24 +146,87 @@ story.onended=()=>{el('hint').textContent='↓ ¿A quién le dedicarías esta hi
 el('watch').onclick=()=>video.play().catch(()=>{el('watch').hidden=true});
 video.onplay=()=>{story.pause();el('watch').hidden=true};
 video.onended=()=>{el('watch').hidden=false};
+const api='https://script.google.com/macros/s/AKfycby--GlRaUlNwyuQLlb7-ZmqXrRcuRjhdBHfhVFVvlKDw4-XTguo0wfPbzvf5yECgB2sow/exec';
 const fields=['who','what','from'].map(el), outputs=['recipient','memory','signed'].map(el);
+const form=el('form'), pay=el('pay'), feedback=el('feedback');
+const sessionKey='dedicatoria:v1:'+(source==='TEST'?'prueba':'pedido');
+let sending=false, id='', last='';
 function preview(){
- fields.forEach((f,i)=>{outputs[i].textContent=f.value.trim()||f.placeholder;f.setCustomValidity('')});
- el('next').hidden=true;el('copied').textContent='';el('message').value='';
+  fields.forEach((f,i)=>{outputs[i].textContent=f.value.trim()||f.placeholder});
 }
-fields.forEach(f=>f.oninput=preview);preview();
-let code='';
-el('form').onsubmit=e=>{
- e.preventDefault();
- for(const f of fields){if(!f.value.trim()){f.setCustomValidity('Escribe unas palabras.');f.reportValidity();return}}
- const [who,what,from]=fields.map(f=>f.value.trim());
- if(!code)code='TATA-JG'+chapter+'-'+source+'-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
- el('message').value=['Hola, Tata. ¿Hay cupo para el video de US$5?', 'Para '+who, what,'De '+from,code].join('\n');
- el('next').hidden=false;el('last').focus();el('next').scrollIntoView({block:'start'});
+function alternative(){
+  const on=el('other').checked;
+  el('destination').hidden=!on;
+  el('delivery').required=on;
+  el('delivery').disabled=!on;
+}
+function receipt(code){
+  el('editor').hidden=true;
+  el('saved').hidden=false;
+  el('number').textContent='Pedido guardado · '+code;
+}
+function restore(){
+  let code='';
+  try{code=sessionStorage.getItem(sessionKey)||''}catch{}
+  if(/^TATA-JG[1-4]-(BI|WEB|RL|IG|YT|DM|WA|TEST)-[A-F0-9]{8}$/.test(code))receipt(code);
+  el('inputs').disabled=false;
+  sending=false;
+  pay.disabled=false;
+  pay.textContent='Pagar US$5 con VEX →';
+  alternative();preview();
+}
+el('new').onclick=()=>{
+  try{sessionStorage.removeItem(sessionKey)}catch{}
+  form.reset();id=last='';feedback.textContent='';
+  el('saved').hidden=true;el('editor').hidden=false;
+  restore();el('who').focus();
 };
-el('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(el('message').value);el('copied').textContent='Mensaje copiado. Pégalo en Instagram y toca enviar.'}
- catch{el('message').focus();el('message').select();el('copied').textContent='Mantén presionado el texto y elige «Copiar».'}
+form.oninput=e=>{e.target.setCustomValidity('');feedback.textContent='';preview()};
+el('other').onchange=alternative;
+function invalid(f,msg){f.setCustomValidity(msg);f.reportValidity()}
+function normalize(s){
+  let tel=s.trim().replace(/[\s().-]/g,'').replace(/^\+/,'').replace(/^00/,'');
+  if(/^0?4\d{9}$/.test(tel))tel='58'+tel.replace(/^0/,'');
+  return tel.replace(/^5804/,'584');
+}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(sending||!el('saved').hidden)return;
+  for(const f of fields){if(!f.value.trim())return invalid(f,'Escribe unas palabras.')}
+  const phone=normalize(el('phone').value);
+  if(!/^584(12|14|16|22|24|26)\d{7}$/.test(phone))return invalid(el('phone'),'Escribe el celular venezolano que usarás en VEX, por ejemplo 0412 123 4567.');
+  const delivery=el('other').checked?normalize(el('delivery').value):phone;
+  if(!/^[1-9]\d{7,14}$/.test(delivery))return invalid(el('delivery'),'Incluye el código de país y el número completo.');
+  const [who,what,from]=fields.map(f=>f.value.trim());
+  const data={v:1,src:source,cap:chapter,who,what,from,phone,delivery,website:el('website').value};
+  const key=JSON.stringify(data);
+  if(key!==last||!id){
+    id=source==='TEST'?'00000000000000000000000000000001':Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    last=key;
+  }
+  const code='TATA-JG'+chapter+'-'+source+'-'+id.slice(-8).toUpperCase();
+  sending=true;el('inputs').disabled=true;pay.disabled=true;
+  pay.textContent='Guardando tu dedicatoria…';feedback.textContent='';
+  const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),20000);
+  let message='No pudimos confirmar el pedido. No te hemos cobrado. Tus datos siguen aquí para que puedas volver a intentarlo.';
+  try{
+    const r=await fetch(api,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({...data,id}),signal:abort.signal});
+    if(!r.ok)throw Error();
+    const result=await r.json();
+    if(result.reason==='capacity')message='Por ahora se llenaron los cupos. Aún no se hizo ningún cobro.';
+    if(result.reason==='conflict')id='';
+    if(result.ok!==true||result.codigo!==code)throw Error();
+    try{sessionStorage.setItem(sessionKey,code)}catch{}
+    receipt(code);
+    el('saved').focus();
+    location.assign(el('resume').href);
+  }catch{
+    feedback.textContent=message;
+    el('inputs').disabled=false;sending=false;pay.disabled=false;
+    pay.textContent='Pagar US$5 con VEX →';
+  }finally{clearTimeout(timer)}
 };
+window.addEventListener('pageshow',restore);
+restore();
 </script>
 </body></html>
